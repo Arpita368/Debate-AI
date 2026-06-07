@@ -2,6 +2,10 @@ from fastapi import FastAPI, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.websocket import websocket_endpoint
+from app.claims.detector import (
+    analyze_claim
+)
+from app.claims.schemas import DebateAnalysis
 
 app = FastAPI()
 
@@ -28,3 +32,18 @@ async def audio_websocket(
     websocket: WebSocket
 ):
     await websocket_endpoint(websocket)
+
+
+
+@app.post("/analyze")
+async def analyze(payload: dict):
+
+    result = await analyze_claim(
+        payload["text"]
+    )
+
+    validated = DebateAnalysis(
+        **result
+    )
+
+    return validated
