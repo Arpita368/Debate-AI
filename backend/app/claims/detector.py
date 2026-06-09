@@ -15,9 +15,7 @@ from app.claims.parser import (
 load_dotenv()
 
 genai.configure(
-    api_key=os.getenv(
-        "AQ.Ab8RN6IEGcvaPKG08t6iiig1XaITcygybxMUlxtrJ1OoGhMQPg"
-    )
+    api_key=os.getenv("OPENAI_API_KEY")
 )
 
 model = genai.GenerativeModel(
